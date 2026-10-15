@@ -1,4 +1,4 @@
-# llamapad (v0.4.0)
+# llamapad (v0.5.0)
 
 A native MacOS and iOS chat application for local and remote LLM inference, built on top of [llama.cpp](https://github.com/ggml-org/llama.cpp/) and [mlx-swift-lm](https://github.com/ml-explore/mlx-swift-lm). Local models run entirely on-device. The app is sandboxed with access only to the files you select. Network access is optional and only used for features you explicitly enable (Currently: Text-to-Speech setup for some models and the remote API backend). No microphone use.
 
