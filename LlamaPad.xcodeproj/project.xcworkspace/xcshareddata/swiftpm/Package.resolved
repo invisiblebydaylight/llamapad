@@ -114,8 +114,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/huggingface/swift-jinja.git",
       "state" : {
-        "revision" : "1e4d0dc69f7ec1277131fb3853808229c5991825",
-        "version" : "2.5.2"
+        "revision" : "6221a38fbf4719ef1b5cfe406eedf38d035edfde",
+        "version" : "3.4.0"
       }
     },
     {

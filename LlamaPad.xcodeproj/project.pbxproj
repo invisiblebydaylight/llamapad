@@ -535,7 +535,7 @@
 			repositoryURL = "https://github.com/huggingface/swift-jinja.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 2.3.6;
+				minimumVersion = 3.4.0;
 			};
 		};
 		1C8A55882FA6ADE0000BA27C /* XCRemoteSwiftPackageReference "swift-transformers" */ = {

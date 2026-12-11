@@ -9,7 +9,8 @@ struct ThinkingPattern {
     static let all: [ThinkingPattern] = [
         ThinkingPattern(opening: "<think>", closing: "</think>"),
         ThinkingPattern(opening: "<|channel>thought", closing: "<channel|>"),
-        ThinkingPattern(opening: "[think]", closing: "[/think]")
+        ThinkingPattern(opening: "[think]", closing: "[/think]"),
+        ThinkingPattern(opening: "<|message_model|><|content_thinking|>", closing: "<|end_message|><|message_model|><|content_text|>")
     ]
     
     func appearsAtEnd(of text: String) -> Bool {
