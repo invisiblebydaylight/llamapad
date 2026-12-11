@@ -5,9 +5,16 @@ enum InferenceError: Error, LocalizedError {
     case loadFailed(String)
     case generationFailed(String)
     case promptBuildFailed(String)
+    case incompleteModelFile(totalParts: Int, selectedParts: Int)
     
     var errorDescription: String? {
         switch self {
+        case .incompleteModelFile(let total, let selected):
+            return """
+            "The model appears to be split across \(total) files, but only \(selected) of the \
+            parts were selected. All \(total) parts must live in the same folder and be added to \
+            the configuration together with multiple selection when browsing.
+            """
         case .notLoaded(let detail),
               .loadFailed(let detail),
              .generationFailed(let detail),

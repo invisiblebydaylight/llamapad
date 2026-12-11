@@ -78,7 +78,12 @@ class AppState: ObservableObject {
     
     // a helper to trigger the UI alerts
     func reportError(_ message: String) {
-        self.lastErrorMessage = message
+        if let lastMessage = self.lastErrorMessage {
+            self.lastErrorMessage = lastMessage + " " + message
+        } else {
+            self.lastErrorMessage = message
+        }
+            
         self.showingErrorAlert = true
     }
     

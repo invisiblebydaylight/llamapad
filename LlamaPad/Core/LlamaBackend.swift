@@ -83,6 +83,13 @@ class LlamaBackend : InferenceBackend {
                 kvCacheType: config.kvCacheType)
             print("Info: Model loading complete.\n")
         } catch {
+            if let shardInfo = modelShardInfo(fileName: modelURL) {
+                let selectedParts = config.modelPaths.count
+                if shardInfo.total != selectedParts {
+                    throw InferenceError.incompleteModelFile(totalParts: shardInfo.total, selectedParts: selectedParts)
+                }
+            }
+            
             throw InferenceError.loadFailed("Error: failed to load model file \(modelURL): \(error.localizedDescription)")
         }
         
@@ -389,4 +396,22 @@ class LlamaBackend : InferenceBackend {
             throw InferenceError.promptBuildFailed("Failed to format the prompt using template: \(settings.chatTemplate ?? "Unknown")")
         }
     }
+    
+    private func modelShardInfo(fileName: String) -> (part: Int, total: Int)? {
+        let range = NSRange(fileName.startIndex..., in: fileName)
+        guard let m = LlamaBackend.shardRegex.firstMatch(in: fileName, range: range),
+              let pRange = Range(m.range(at: 1), in: fileName),
+              let tRange = Range(m.range(at: 2), in: fileName),
+              let part = Int(fileName[pRange]),
+              let total = Int(fileName[tRange]),
+              total > 1, (1...total).contains(part)   // sanity checks
+        else { return nil }
+        return (part, total)
+    }
+    
+    // …[-_ ]NNNNN[-_]of[-_]NNNNN[.ext]$   e.g. "-00001-of-00002.gguf"
+    private static let shardRegex = try! NSRegularExpression(
+        pattern: #"[-_ ]?(\d{5})[-_]of[-_](\d{5})(?:\.[A-Za-z0-9]+)?$"#,
+        options: [.caseInsensitive]
+    )
 }
