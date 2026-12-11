@@ -87,7 +87,7 @@ built in script to build the apple frameworks required by the Xcode project.
 ```bash
 git clone --recurse-submodules https://github.com/invisiblebydaylight/llamapad.git
 cd llamapad/llama.cpp
-./build-xcframework.sh
+./build-xcframework.sh ios-sim ios-device macos
 cd ..
 ```
 
