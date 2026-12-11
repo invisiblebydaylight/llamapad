@@ -184,7 +184,7 @@ class VoiceContext: ObservableObject {
         
         
         // if we setup voice cloning data then load it up
-        var refAudio: MLXArray? = nil
+        var refAudio: MaterializedArray? = nil
         var refAudioText: String? = nil
         if !config.refAudioText.isEmpty {
             refAudioText = config.refAudioText
